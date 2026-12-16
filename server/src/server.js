@@ -204,7 +204,7 @@ app.post("/api/auth/signup", async (request, response) => {
     response.status(data.session ? 201 : 202).json({
         message: data.session
             ? "Account created."
-            : "Account request received. Check your email to confirm the account."
+            : "Account request received. Check your email to confirm the account.", requiresEmailConfirmation: !data.session
     });
 });
 
@@ -222,7 +222,7 @@ app.post("/api/auth/signin", async (request, response) => {
     }
 
     const { data, error } = await createUserClient().auth.signInWithPassword({ email, password });
-    if (error || !data.session) {
+    if (error?.code === "email_not_confirmed") { response.status(403).json({ error: "Please confirm your email address before signing in." }); return; } if (error || !data.session) {
         response.status(401).json({ error: "Email or password is incorrect." });
         return;
     }
