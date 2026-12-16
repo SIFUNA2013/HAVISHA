@@ -241,7 +241,7 @@
                 <label for="auth-email">Email</label>
                 <input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
                 <label for="auth-password">Password</label>
-                <input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
+                <input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="At least 8 characters">
                 <p class="auth-error" id="auth-error" role="alert"></p>
                 <button class="button button-primary auth-submit" type="submit">Continue</button>
             </form>
@@ -328,7 +328,7 @@
         let chatRequestId = 0;
         let memberRequestId = 0;
 
-        async function apiRequest(path, options) {
+        async function apiRequest(path, options) { if (window.location.protocol === "file:") throw new Error("Open https://stem-crusers.onrender.com in your browser; pages opened as local files cannot connect to the API.");
             const response = await fetch(`${apiBaseUrl}/${path}`, {
                 credentials: "include",
                 ...options,
@@ -466,7 +466,7 @@
             renderChat();
         }
 
-        async function restoreSession() {
+        async function restoreSession() { if (window.location.protocol === "file:") return;
             try {
                 const result = await apiRequest("auth/me");
                 if (result.user?.isAdmin) {
