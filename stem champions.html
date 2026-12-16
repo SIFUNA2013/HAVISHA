@@ -113,6 +113,24 @@
                         </div>
                         <div class="physics-topics" id="physics-topics" hidden>
                             <strong>Physics Grade 10 — Strands and Sub-strands</strong>
+                            <button type="button" class="physics-button" id="physics-revision-button" aria-expanded="false" aria-controls="physics-revision-options">
+                                Revision Lessons <span aria-hidden="true">▾</span>
+                            </button>
+                            <div id="physics-revision-options" hidden>
+                                <button type="button" class="physics-button" id="mechanics-revision-button" aria-expanded="false" aria-controls="mechanics-revision-topics">
+                                    Mechanics and Thermal Physics <span aria-hidden="true">▾</span>
+                                </button>
+                                <section class="physics-strand" id="mechanics-revision-topics" hidden>
+                                    <ul>
+                                        <li><span>1.1 Introduction to Physics</span><span>6 lessons</span></li>
+                                        <li><span>1.2 Pressure</span><span>16 lessons</span></li>
+                                        <li><span>1.3 Mechanical Properties of Materials</span><span>10 lessons</span></li>
+                                        <li><span>1.4 Temperature and Thermal Expansion</span><span>10 lessons</span></li>
+                                        <li><span>1.5 Moments and equilibrium</span><span>15 lessons</span></li>
+                                        <li><span>1.6 Energy, Work, Power and Machines</span><span>16 lessons</span></li>
+                                    </ul>
+                                </section>
+                            </div>
                             <section class="physics-strand">
                                 <h4>1.0 Mechanics and Thermal Physics</h4>
                                 <ul>
@@ -831,6 +849,7 @@
         });
 
         function updateSubjects(level) {
+            closePhysicsRevision();
             const scienceSubject = document.querySelector("#science-subject");
             const scienceDescription = document.querySelector("#science-description");
             const technologySubject = document.querySelector("#technology-subject");
@@ -928,8 +947,37 @@
             physicsGrades.hidden = isOpen;
         });
 
+        const physicsRevisionButton = document.querySelector("#physics-revision-button");
+        const physicsRevisionOptions = document.querySelector("#physics-revision-options");
+        const mechanicsRevisionButton = document.querySelector("#mechanics-revision-button");
+        const mechanicsRevisionTopics = document.querySelector("#mechanics-revision-topics");
+
+        function closePhysicsRevision() {
+            physicsRevisionButton.setAttribute("aria-expanded", "false");
+            physicsRevisionOptions.hidden = true;
+            mechanicsRevisionButton.setAttribute("aria-expanded", "false");
+            mechanicsRevisionTopics.hidden = true;
+        }
+
+        physicsRevisionButton.addEventListener("click", () => {
+            const isOpen = physicsRevisionButton.getAttribute("aria-expanded") === "true";
+            physicsRevisionButton.setAttribute("aria-expanded", String(!isOpen));
+            physicsRevisionOptions.hidden = isOpen;
+            if (isOpen) {
+                mechanicsRevisionButton.setAttribute("aria-expanded", "false");
+                mechanicsRevisionTopics.hidden = true;
+            }
+        });
+
+        mechanicsRevisionButton.addEventListener("click", () => {
+            const isOpen = mechanicsRevisionButton.getAttribute("aria-expanded") === "true";
+            mechanicsRevisionButton.setAttribute("aria-expanded", String(!isOpen));
+            mechanicsRevisionTopics.hidden = isOpen;
+        });
+
         document.querySelectorAll("[data-physics-grade]").forEach((button) => {
             button.addEventListener("click", () => {
+                closePhysicsRevision();
                 physicsButton.innerHTML = `Physics - ${button.dataset.physicsGrade} <span aria-hidden="true">▾</span>`;
                 physicsButton.setAttribute("aria-expanded", "false");
                 physicsGrades.hidden = true;
