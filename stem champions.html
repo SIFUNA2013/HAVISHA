@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore science, technology, engineering, and math with hands-on online courses from STEM CRUSERS.">
+    <title>STEM CRUSERS | Learn by exploring</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Index.css">
+</head>
+<body class="auth-pending">
+    <header class="site-header front-page">
+        <a class="brand" href="#home" aria-label="STEM CRUSERS home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none">
+                    <path d="M20 3.5 24.4 15.6 36.5 20l-12.1 4.4L20 36.5l-4.4-12.1L3.5 20l12.1-4.4L20 3.5Z" fill="currentColor"/>
+                    <circle cx="20" cy="20" r="4.3" fill="#10243B"/>
+                </svg>
+            </span>
+            <span>STEM <strong>CRUSERS</strong></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
+            <a href="#home" class="home-link">Home</a>
+            <button class="level-link" type="button" data-school-level="Junior Secondary">Junior Secondary</button>
+            <button class="level-link" type="button" data-school-level="Senior Secondary">Senior Secondary</button>
+            <a href="#approach">Our approach</a>
+            <a href="#community">Community</a>
+            <button class="auth-signin" type="button" data-auth-open="signin">Sign in</button>
+            <button class="nav-cta" type="button" data-auth-open="signup">Sign up <span aria-hidden="true">↗</span></button>
+            <button class="auth-signin" id="admin-access-button" type="button" data-auth-open="admin">Admin</button>
+            <span class="current-user" id="current-user" hidden></span>
+            <button class="auth-signin" id="admin-tools-button" type="button" hidden>Admin tools</button>
+            <button class="logout-button" id="logout-button" type="button" hidden>Log out</button>
+        </nav>
+    </header>
+
+    <main class="front-page">
+        <section class="hero" id="home">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> BIG QUESTIONS. BRIGHT IDEAS.</p>
+                <h1>Curiosity takes<br>you <span>places.</span></h1>
+                <p class="hero-description">A universe of science, technology, engineering, and math — made hands-on, welcoming, and wonderfully fun.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#subjects">Explore the universe <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="#approach"><span class="play-icon" aria-hidden="true">▶</span> See how it works</a>
+                </div>
+                <div class="hero-proof">
+                    <div class="avatar-stack" aria-hidden="true">
+                        <span class="avatar avatar-one">A</span>
+                        <span class="avatar avatar-two">J</span>
+                        <span class="avatar avatar-three">M</span>
+                    </div>
+                    <p><strong>A launchpad for every learner</strong><br>Learn at your pace, from anywhere.</p>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img
+                    class="hero-image"
+                    src="stem-lab.jpg"
+                    alt="Student exploring colorful science equipment in a laboratory"
+                    fetchpriority="high">
+                <div class="image-shade" aria-hidden="true"></div>
+                <div class="visual-label"><span class="pulse-dot"></span> YOUR NEXT DISCOVERY STARTS HERE</div>
+                <div class="floating-note">
+                    <span class="note-icon" aria-hidden="true">✦</span>
+                    <span><strong>Made for curious minds</strong><small>Explore. Experiment. Repeat.</small></span>
+                </div>
+                <span class="orbit orbit-one" aria-hidden="true"></span>
+                <span class="orbit orbit-two" aria-hidden="true"></span>
+            </div>
+            <div class="hero-bottom">
+                <span>SCIENCE</span><i></i><span>TECHNOLOGY</span><i></i><span>ENGINEERING</span><i></i><span>MATHEMATICS</span>
+            </div>
+        </section>
+
+        <section class="subjects section-wrap" id="subjects">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow eyebrow-dark">PICK YOUR PATH</p>
+                    <h2>Make room for <span>wonder.</span></h2>
+                </div>
+                <p class="section-intro">Big ideas start with a small question. Find a subject that sparks yours.</p>
+            </div>
+            <div class="coordinator-card" id="coordinator-card" aria-live="polite">
+                <div>
+                    <p class="eyebrow eyebrow-dark">SCHOOL COORDINATOR</p>
+                    <h3 id="coordinator-level">Select a school level</h3>
+                </div>
+                <div class="coordinator-person" id="coordinator-person">
+                    <strong id="coordinator-name">Choose Junior or Senior Secondary</strong>
+                    <a id="coordinator-phone" href="#" hidden></a>
+                </div>
+            </div>
+            <div class="subject-grid">
+                <div class="subject-card science-card">
+                    <span class="subject-number">01 / EXPLORE</span>
+                    <span class="subject-icon" aria-hidden="true">⚗</span>
+                    <h3 id="science-subject">Science</h3>
+                    <p id="science-description">Get hands-on with the amazing how and why of our world.</p>
+                    <div class="science-options" id="science-options" hidden>
+                        <button type="button" class="physics-button" id="physics-button" aria-expanded="false" aria-controls="physics-grades">
+                            Physics <span aria-hidden="true">▾</span>
+                        </button>
+                        <div class="physics-grades" id="physics-grades" hidden>
+                            <button type="button" data-physics-grade="Grade 10">Grade 10</button>
+                            <button type="button" data-physics-grade="Grade 11">Grade 11</button>
+                            <button type="button" data-physics-grade="Grade 12">Grade 12</button>
+                        </div>
+                        <div class="physics-topics" id="physics-topics" hidden>
+                            <strong>Physics Grade 10 — KICD topic areas</strong>
+                            <ul>
+                                <li>Introduction to physics and its applications</li>
+                                <li>Measurement and physical quantities</li>
+                                <li>Rectilinear motion</li>
+                                <li>Forces and Newton's laws of motion</li>
+                                <li>Work, energy, power, and machines</li>
+                                <li>Pressure and properties of matter</li>
+                                <li>Heat and thermal physics</li>
+                                <li>Wave motion and sound</li>
+                                <li>Light and optical instruments</li>
+                                <li>Electricity and magnetism</li>
+                            </ul>
+                        </div>
+                        <span class="science-other-subjects">Chemistry · Biology</span>
+                    </div>
+                    <span class="card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <a class="subject-card technology-card" href="#approach">
+                    <span class="subject-number">02 / CREATE</span>
+                    <span class="subject-icon" aria-hidden="true">⌘</span>
+                    <h3 id="technology-subject">Technology</h3>
+                    <p id="technology-description">Discover the tools and ideas shaping what comes next.</p>
+                    <span class="card-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="subject-card engineering-card" href="#approach">
+                    <span class="subject-number">03 / BUILD</span>
+                    <span class="subject-icon" aria-hidden="true">⌁</span>
+                    <h3 id="engineering-subject">Engineering</h3>
+                    <p id="engineering-description">Dream it, design it, and figure out how to make it work.</p>
+                    <span class="card-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="subject-card math-card" href="#approach">
+                    <span class="subject-number">04 / SOLVE</span>
+                    <span class="subject-icon" aria-hidden="true">∑</span>
+                    <h3>Mathematics</h3>
+                    <p>Spot the patterns and unlock the language behind it all.</p>
+                    <span class="card-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="approach" id="approach">
+            <div class="approach-inner section-wrap">
+                <div class="approach-art" aria-hidden="true">
+                    <span class="art-sun"></span>
+                    <span class="art-ring ring-a"></span>
+                    <span class="art-ring ring-b"></span>
+                    <span class="art-star star-a">✳</span>
+                    <span class="art-star star-b">✦</span>
+                    <span class="art-caption">STAY CURIOUS<br>OUT THERE</span>
+                </div>
+                <div class="approach-copy">
+                    <p class="eyebrow">LEARNING, REIMAGINED</p>
+                    <h2>Less memorizing.<br><span>More making.</span></h2>
+                    <p>We turn tricky concepts into creative challenges and experiments you can actually try. Because the best way to learn is to get curious and jump in.</p>
+                    <a class="text-link" href="#community">Meet your learning crew <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="community section-wrap" id="community">
+            <p class="eyebrow eyebrow-dark">THE WORLD IS YOUR CLASSROOM</p>
+            <h2>Ready to see what <span>you can discover?</span></h2>
+            <a class="button button-primary" href="#home">Start your STEM adventure <span aria-hidden="true">↗</span></a>
+            <section class="member-directory" aria-label="Community participants">
+                <h3>Meet our participants</h3>
+                <div class="member-level-tabs" role="group" aria-label="Filter participants by school level">
+                    <button class="member-level-button active" type="button" data-member-level="Junior Secondary" aria-pressed="true">Junior Secondary</button>
+                    <button class="member-level-button" type="button" data-member-level="Senior Secondary" aria-pressed="false">Senior Secondary</button>
+                </div>
+                <ul class="member-list" id="member-list" aria-live="polite"></ul>
+            </section>
+            <section class="community-chat" aria-label="Community chat">
+                <h3>Share what you're learning</h3>
+                <p class="chat-note">Chat with participants from both school levels. Each message shows the sender's level.</p>
+                <div class="member-level-tabs" role="group" aria-label="Choose a chat channel">
+                    <button class="member-level-button active" type="button" data-chat-level="All" aria-pressed="true">All participants</button>
+                    <button class="member-level-button" type="button" data-chat-level="Junior Secondary" aria-pressed="false">Junior Secondary</button>
+                    <button class="member-level-button" type="button" data-chat-level="Senior Secondary" aria-pressed="false">Senior Secondary</button>
+                </div>
+                <ul class="chat-messages" id="chat-messages" aria-live="polite" aria-label="Chat messages"></ul>
+                <form class="chat-form" id="community-chat-form">
+                    <label for="chat-message">Your message</label>
+                    <textarea id="chat-message" name="message" rows="3" maxlength="500" required placeholder="Ask a question or share something useful..."></textarea>
+                    <p class="chat-status" id="chat-status" role="status" aria-live="polite"></p>
+                    <button class="button button-primary" id="chat-send" type="submit">Send message</button>
+                </form>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer front-page">
+        <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">✳</span><span>STEM <strong>CRUSERS</strong></span></a>
+        <p>Curiosity has no borders. Keep exploring.</p>
+        <span class="footer-copy">© 2026 STEM CRUSERS</span>
+    </footer>
+    <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+        <div class="auth-backdrop" data-auth-close></div>
+        <div class="auth-panel">
+            <button class="auth-close" type="button" aria-label="Close" data-auth-close>×</button>
+            <p class="eyebrow eyebrow-dark">STEM CRUSERS</p>
+            <h2 id="auth-title">Sign in</h2>
+            <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+                <button type="button" class="auth-tab active" data-auth-mode="signin" role="tab" aria-selected="true">Sign in</button>
+                <button type="button" class="auth-tab" data-auth-mode="signup" role="tab" aria-selected="false">Sign up</button>
+                <button type="button" class="auth-tab" data-auth-mode="admin" role="tab" aria-selected="false">Admin</button>
+            </div>
+            <p class="admin-auth-note" id="admin-auth-note" hidden>Admin accounts are invitation-only. Ask an existing administrator for an invitation. The first administrator must be privately provisioned in Supabase.</p>
+            <form id="auth-form" novalidate>
+                <div class="signup-only" hidden>
+                    <label for="auth-name">Name</label>
+                    <input id="auth-name" name="name" type="text" autocomplete="name" minlength="2" placeholder="Your name">
+                    <label for="auth-school">School</label>
+                    <input id="auth-school" name="school" type="text" autocomplete="organization" minlength="2" placeholder="Your school">
+                    <label for="auth-level">School level</label>
+                    <select id="auth-level" name="level" required>
+                        <option value="">Choose a level</option>
+                        <option value="Junior Secondary">Junior Secondary</option>
+                        <option value="Senior Secondary">Senior Secondary</option>
+                    </select>
+                    <label for="auth-grade">Grade</label>
+                    <select id="auth-grade" name="grade" required>
+                        <option value="">Choose a grade</option>
+                    </select>
+                </div>
+                <label for="auth-email">Email</label>
+                <input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+                <label for="auth-password">Password</label>
+                <input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
+                <p class="auth-error" id="auth-error" role="alert"></p>
+                <button class="button button-primary auth-submit" type="submit">Continue</button>
+            </form>
+            <form id="admin-invite-accept-form" hidden>
+                <label for="admin-new-password">Create password</label>
+                <input id="admin-new-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="At least 8 characters">
+                <label for="admin-confirm-password">Confirm password</label>
+                <input id="admin-confirm-password" name="passwordConfirmation" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="Enter the password again">
+                <p class="auth-error" id="admin-invite-accept-status" role="status" aria-live="polite"></p>
+                <button class="button button-primary auth-submit" type="submit">Finish admin sign up</button>
+            </form>
+        </div>
+    </div>
+    <div class="auth-modal admin-modal" id="admin-tools-modal" role="dialog" aria-modal="true" aria-labelledby="admin-tools-title" hidden>
+        <div class="auth-backdrop" data-admin-close></div>
+        <div class="auth-panel">
+            <button class="auth-close" type="button" aria-label="Close admin tools" data-admin-close>×</button>
+            <p class="eyebrow eyebrow-dark">STEM CRUSERS</p>
+            <h2 id="admin-tools-title">Admin tools</h2>
+            <p class="admin-auth-note">Invite another administrator. They will receive an email to set their password.</p>
+            <form id="admin-invite-form">
+                <label for="admin-invite-email">Administrator email</label>
+                <input id="admin-invite-email" name="email" type="email" autocomplete="email" required placeholder="admin@example.com">
+                <p class="auth-error" id="admin-invite-status" role="status" aria-live="polite"></p>
+                <button class="button button-primary auth-submit" type="submit">Send invitation</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navigation = document.querySelector(".navigation");
+        const authModal = document.querySelector("#auth-modal");
+        const authForm = document.querySelector("#auth-form");
+        const authTabs = document.querySelector(".auth-tabs");
+        const authTitle = document.querySelector("#auth-title");
+        const authError = document.querySelector("#auth-error");
+        const adminAuthNote = document.querySelector("#admin-auth-note");
+        const adminInviteAcceptForm = document.querySelector("#admin-invite-accept-form");
+        const adminNewPassword = document.querySelector("#admin-new-password");
+        const adminConfirmPassword = document.querySelector("#admin-confirm-password");
+        const adminInviteAcceptStatus = document.querySelector("#admin-invite-accept-status");
+        const adminToolsModal = document.querySelector("#admin-tools-modal");
+        const adminToolsButton = document.querySelector("#admin-tools-button");
+        const adminInviteForm = document.querySelector("#admin-invite-form");
+        const adminInviteEmail = document.querySelector("#admin-invite-email");
+        const adminInviteStatus = document.querySelector("#admin-invite-status");
+        const signupOnly = document.querySelector(".signup-only");
+        const nameInput = document.querySelector("#auth-name");
+        const schoolInput = document.querySelector("#auth-school");
+        const emailInput = document.querySelector("#auth-email");
+        const passwordInput = document.querySelector("#auth-password");
+        const levelInput = document.querySelector("#auth-level");
+        const gradeInput = document.querySelector("#auth-grade");
+        const submitButton = document.querySelector(".auth-submit");
+        const signInButton = document.querySelector("[data-auth-open=\"signin\"]");
+        const signUpButton = document.querySelector("[data-auth-open=\"signup\"]");
+        const adminAccessButton = document.querySelector("#admin-access-button");
+        const currentUser = document.querySelector("#current-user");
+        const logoutButton = document.querySelector("#logout-button");
+        const memberList = document.querySelector("#member-list");
+        const chatMessages = document.querySelector("#chat-messages");
+        const chatForm = document.querySelector("#community-chat-form");
+        const chatMessageInput = document.querySelector("#chat-message");
+        const chatStatus = document.querySelector("#chat-status");
+        const chatSendButton = document.querySelector("#chat-send");
+        const chatLevels = ["Junior Secondary", "Senior Secondary"];
+        const apiBaseUrl = "/api";
+        const inviteParams = new URLSearchParams(window.location.hash.slice(1));
+        let pendingAdminInvitation = null;
+        if (inviteParams.get("type") === "invite" &&
+            inviteParams.has("access_token") &&
+            inviteParams.has("refresh_token")) {
+            pendingAdminInvitation = {
+                accessToken: inviteParams.get("access_token"),
+                refreshToken: inviteParams.get("refresh_token")
+            };
+            window.history.replaceState(null, document.title, `${window.location.pathname}${window.location.search}`);
+        }
+        let selectedChatLevel = "All";
+        let selectedMemberLevel = "Junior Secondary";
+        let adminUser = null;
+        let participantUser = null;
+        let authMode = "signin";
+        let chatRequestId = 0;
+        let memberRequestId = 0;
+
+        async function apiRequest(path, options) {
+            const response = await fetch(`${apiBaseUrl}/${path}`, {
+                credentials: "include",
+                ...options,
+                headers: {
+                    ...(options && options.headers),
+                    ...(options && options.body ? { "Content-Type": "application/json" } : {})
+                }
+            });
+            const responseText = response.status === 204 ? "" : await response.text();
+            let body = null;
+
+            if (responseText) {
+                try {
+                    body = JSON.parse(responseText);
+                } catch (_error) {
+                    body = { error: responseText };
+                }
+            }
+
+            if (!response.ok) {
+                const error = new Error(body && body.error ? body.error : "The server request failed.");
+                error.status = response.status;
+                throw error;
+            }
+
+            return body;
+        }
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+            menuToggle.setAttribute("aria-expanded", String(!isOpen));
+            navigation.classList.toggle("navigation-open", !isOpen);
+        });
+
+        navigation.addEventListener("click", (event) => {
+            if (event.target.closest("a")) {
+                menuToggle.setAttribute("aria-expanded", "false");
+                navigation.classList.remove("navigation-open");
+            }
+        });
+
+        function setAuthMode(mode) {
+            authMode = mode;
+            const isSignup = mode === "signup";
+            const isAdminMode = mode === "admin";
+            const isInvitationSetup = Boolean(pendingAdminInvitation);
+
+            authTitle.textContent = isInvitationSetup
+                ? "Finish administrator sign up"
+                : isSignup
+                    ? "Create an account"
+                    : isAdminMode
+                        ? "Administrator sign in"
+                        : "Sign in";
+            submitButton.textContent = isSignup ? "Create account" : isAdminMode ? "Admin sign in" : "Sign in";
+            signupOnly.hidden = !isSignup;
+            authForm.hidden = isInvitationSetup;
+            adminInviteAcceptForm.hidden = !isInvitationSetup;
+            authTabs.hidden = isInvitationSetup;
+            adminAuthNote.hidden = !isAdminMode || isInvitationSetup;
+            nameInput.required = isSignup;
+            schoolInput.required = isSignup;
+            levelInput.required = isSignup;
+            gradeInput.required = isSignup;
+            passwordInput.autocomplete = isSignup ? "new-password" : "current-password";
+            authError.textContent = "";
+            adminInviteAcceptStatus.textContent = "";
+
+            document.querySelectorAll(".auth-tab").forEach((tab) => {
+                const active = tab.dataset.authMode === mode;
+                tab.classList.toggle("active", active);
+                tab.setAttribute("aria-selected", String(active));
+            });
+        }
+
+        function openAuth(mode) {
+            setAuthMode(pendingAdminInvitation ? "admin" : mode);
+            authModal.hidden = false;
+            document.body.style.overflow = "hidden";
+            window.setTimeout(() => {
+                if (pendingAdminInvitation) {
+                    adminNewPassword.focus();
+                } else {
+                    emailInput.focus();
+                }
+            }, 50);
+        }
+
+        function closeAuth() {
+            if (pendingAdminInvitation) {
+                adminInviteAcceptStatus.textContent = "Finish setting up your administrator account before closing.";
+                return;
+            }
+            if (!participantUser && !adminUser) {
+                openAuth("signin");
+                return;
+            }
+
+            authModal.hidden = true;
+            document.body.style.overflow = "";
+            authForm.reset();
+            authError.textContent = "";
+            adminInviteAcceptStatus.textContent = "";
+        }
+
+        function updateAuthNavigation() {
+            const isLoggedIn = Boolean(participantUser || adminUser);
+            const isAdmin = Boolean(adminUser);
+
+            signInButton.hidden = isLoggedIn;
+            signUpButton.hidden = isLoggedIn;
+            adminAccessButton.hidden = isAdmin;
+            adminToolsButton.hidden = !isAdmin;
+            currentUser.hidden = !isLoggedIn;
+            logoutButton.hidden = !isLoggedIn;
+            currentUser.textContent = isAdmin
+                ? `Admin · ${adminUser.email}`
+                : isLoggedIn
+                    ? `Hi, ${participantUser.profile.name || participantUser.email}`
+                    : "";
+            loadMembers();
+
+            document.body.classList.toggle("auth-pending", !isLoggedIn);
+            if (!isLoggedIn || pendingAdminInvitation) {
+                authModal.hidden = false;
+                setAuthMode(pendingAdminInvitation ? "admin" : "signin");
+                document.body.style.overflow = "hidden";
+            } else {
+                authModal.hidden = true;
+                document.body.style.overflow = "";
+            }
+            if (!isAdmin || pendingAdminInvitation) {
+                adminToolsModal.hidden = true;
+            }
+            renderChat();
+        }
+
+        async function restoreSession() {
+            try {
+                const result = await apiRequest("auth/me");
+                if (result.user?.isAdmin) {
+                    adminUser = result.user;
+                } else if (result.user?.profile) {
+                    participantUser = result.user;
+                }
+                updateAuthNavigation();
+            } catch (error) {
+                if (error.status !== 401) {
+                    console.error("Unable to restore the administrator session.", error);
+                    if (pendingAdminInvitation) {
+                        adminInviteAcceptStatus.textContent = "Could not connect to the server. Try again when it is available.";
+                    }
+                }
+            }
+        }
+
+        async function loadMembers() {
+            const requestId = ++memberRequestId;
+            if (!participantUser && !adminUser) {
+                memberList.replaceChildren();
+                return;
+            }
+
+            try {
+                const result = await apiRequest(`members?level=${encodeURIComponent(selectedMemberLevel)}`);
+                if (requestId !== memberRequestId) {
+                    return;
+                }
+                renderMemberList(result.members);
+            } catch (error) {
+                console.error("Unable to load participants.", error);
+                memberList.replaceChildren();
+                const errorMessage = document.createElement("li");
+                errorMessage.className = "member-empty";
+                errorMessage.textContent = "Participants could not be loaded.";
+                memberList.appendChild(errorMessage);
+            }
+        }
+
+        function renderMemberList(accounts) {
+            memberList.replaceChildren();
+
+            if (accounts.length === 0) {
+                const emptyMessage = document.createElement("li");
+                emptyMessage.className = "member-empty";
+                emptyMessage.textContent = `No ${selectedMemberLevel.toLowerCase()} participants have signed up yet.`;
+                memberList.appendChild(emptyMessage);
+                return;
+            }
+
+            accounts.forEach((account) => {
+                const item = document.createElement("li");
+                item.className = "member-item";
+
+                const name = document.createElement("strong");
+                name.textContent = account.name || "Participant";
+                item.appendChild(name);
+
+                const school = document.createElement("span");
+                school.className = "member-school";
+                school.textContent = account.school || "School not provided";
+                item.appendChild(school);
+
+                if (account.id === participantUser?.id) {
+                    const activeMark = document.createElement("span");
+                    activeMark.className = "member-active";
+                    activeMark.setAttribute("aria-label", "Active now");
+                    activeMark.title = "Active now";
+                    activeMark.textContent = "✓";
+                    item.appendChild(activeMark);
+                }
+
+                memberList.appendChild(item);
+            });
+        }
+
+        document.querySelectorAll("[data-member-level]").forEach((button) => {
+            button.addEventListener("click", () => {
+                selectedMemberLevel = button.dataset.memberLevel;
+                document.querySelectorAll("[data-member-level]").forEach((levelButton) => {
+                    const isSelected = levelButton === button;
+                    levelButton.classList.toggle("active", isSelected);
+                    levelButton.setAttribute("aria-pressed", String(isSelected));
+                });
+                loadMembers();
+            });
+        });
+
+        async function renderChat() {
+            const requestId = ++chatRequestId;
+            let messages;
+
+            if (adminUser || participantUser) {
+                try {
+                    const results = await Promise.all(chatLevels.map((level) =>
+                        apiRequest(`chat?level=${encodeURIComponent(level)}`)
+                    ));
+                    messages = results.flatMap((result) => result.messages).map((message) => ({
+                        level: message.level,
+                        sender: message.profiles?.name || "Participant",
+                        text: message.text,
+                        timestamp: message.created_at
+                    })).sort((left, right) =>
+                        new Date(left.timestamp).getTime() - new Date(right.timestamp).getTime()
+                    );
+                } catch (error) {
+                    chatStatus.textContent = error.message;
+                    chatForm.hidden = true;
+                    chatMessages.replaceChildren();
+                    return;
+                }
+            }
+
+            if (requestId !== chatRequestId) {
+                return;
+            }
+
+            chatMessages.replaceChildren();
+
+            if (!messages) {
+                chatForm.hidden = true;
+                return;
+            }
+
+            chatStatus.textContent = "";
+            chatForm.hidden = false;
+            const channelMessages = selectedChatLevel === "All"
+                ? messages
+                : messages.filter((message) => message.level === selectedChatLevel);
+
+            if (channelMessages.length === 0) {
+                const emptyMessage = document.createElement("li");
+                emptyMessage.className = "chat-empty";
+                emptyMessage.textContent = "No messages yet. Start the conversation!";
+                chatMessages.appendChild(emptyMessage);
+            }
+
+            channelMessages.forEach((message) => {
+                const item = document.createElement("li");
+                item.className = "chat-message";
+
+                const header = document.createElement("div");
+                header.className = "chat-message-header";
+
+                const sender = document.createElement("strong");
+                sender.textContent = message.sender;
+                header.appendChild(sender);
+
+                const level = document.createElement("span");
+                level.className = "chat-message-level";
+                level.textContent = message.level;
+                header.appendChild(level);
+
+                const timestamp = document.createElement("time");
+                timestamp.dateTime = message.timestamp;
+                const date = new Date(message.timestamp);
+                timestamp.textContent = Number.isNaN(date.getTime()) ? "" : date.toLocaleString();
+                header.appendChild(timestamp);
+
+                const text = document.createElement("p");
+                text.textContent = message.text;
+                item.append(header, text);
+                chatMessages.appendChild(item);
+            });
+
+            const canPost = Boolean(adminUser || participantUser);
+            chatMessageInput.disabled = !canPost;
+            chatSendButton.disabled = !canPost;
+            chatMessageInput.placeholder = canPost
+                ? "Ask a question or share something useful..."
+                : "Posting is available in your school-level channel.";
+            if (!canPost) {
+                chatStatus.textContent = "Sign in to post a message.";
+            } else {
+                const postingLevel = adminUser && selectedChatLevel !== "All"
+                    ? selectedChatLevel
+                    : participantUser?.profile.level || "Junior Secondary";
+                chatStatus.textContent = `Posting as ${postingLevel}.`;
+            }
+        }
+
+        document.querySelectorAll("[data-chat-level]").forEach((button) => {
+            button.addEventListener("click", () => {
+                selectedChatLevel = button.dataset.chatLevel;
+                document.querySelectorAll("[data-chat-level]").forEach((levelButton) => {
+                    const isSelected = levelButton === button;
+                    levelButton.classList.toggle("active", isSelected);
+                    levelButton.setAttribute("aria-pressed", String(isSelected));
+                });
+                renderChat();
+            });
+        });
+
+        chatForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const text = chatMessageInput.value.trim();
+            if (!text) {
+                chatStatus.textContent = "Write a message before sending.";
+                return;
+            }
+
+            if (adminUser || participantUser) {
+                try {
+                    const postingLevel = adminUser && selectedChatLevel !== "All"
+                        ? selectedChatLevel
+                        : participantUser?.profile.level || "Junior Secondary";
+                    await apiRequest("chat", {
+                        method: "POST",
+                        body: JSON.stringify({ level: postingLevel, text })
+                    });
+                    chatForm.reset();
+                    await renderChat();
+                    chatStatus.textContent = "Message sent.";
+                } catch (error) {
+                    chatStatus.textContent = error.message;
+                }
+                return;
+            }
+
+            chatStatus.textContent = "Sign in to post a message.";
+        });
+
+        logoutButton.addEventListener("click", async () => {
+            if (adminUser || participantUser) {
+                try {
+                    await apiRequest("auth/signout", { method: "POST" });
+                } catch (error) {
+                    console.error("Unable to sign out the user.", error);
+                    currentUser.textContent = "Sign out failed";
+                    return;
+                }
+            }
+            participantUser = null;
+            adminUser = null;
+            window.location.reload();
+        });
+
+        document.querySelector(".home-link").addEventListener("click", (event) => {
+            event.preventDefault();
+            window.location.reload();
+        });
+
+        document.querySelectorAll("[data-auth-open]").forEach((button) => {
+            button.addEventListener("click", () => openAuth(button.dataset.authOpen));
+        });
+
+        document.querySelectorAll("[data-auth-mode]").forEach((tab) => {
+            tab.addEventListener("click", () => setAuthMode(tab.dataset.authMode));
+        });
+
+        document.querySelectorAll("[data-auth-close]").forEach((element) => {
+            element.addEventListener("click", closeAuth);
+        });
+
+        adminToolsButton.addEventListener("click", () => {
+            if (!adminUser) {
+                return;
+            }
+            adminInviteStatus.textContent = "";
+            adminToolsModal.hidden = false;
+            document.body.style.overflow = "hidden";
+            window.setTimeout(() => adminInviteEmail.focus(), 50);
+        });
+
+        document.querySelectorAll("[data-admin-close]").forEach((element) => {
+            element.addEventListener("click", () => {
+                adminToolsModal.hidden = true;
+                document.body.style.overflow = "";
+            });
+        });
+
+        adminInviteForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            adminInviteStatus.classList.remove("success");
+            if (!adminInviteForm.checkValidity()) {
+                adminInviteForm.reportValidity();
+                return;
+            }
+
+            try {
+                const result = await apiRequest("admin/invitations", {
+                    method: "POST",
+                    body: JSON.stringify({ email: adminInviteEmail.value.trim() })
+                });
+                adminInviteStatus.classList.add("success");
+                adminInviteStatus.textContent = result.message;
+                adminInviteForm.reset();
+            } catch (error) {
+                adminInviteStatus.textContent = error.message;
+            }
+        });
+
+        adminInviteAcceptForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            adminInviteAcceptStatus.classList.remove("success");
+
+            if (!adminInviteAcceptForm.checkValidity()) {
+                adminInviteAcceptForm.reportValidity();
+                return;
+            }
+            if (adminNewPassword.value !== adminConfirmPassword.value) {
+                adminInviteAcceptStatus.textContent = "The passwords do not match.";
+                return;
+            }
+
+            try {
+                await apiRequest("admin/complete-invitation", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        accessToken: pendingAdminInvitation.accessToken,
+                        refreshToken: pendingAdminInvitation.refreshToken,
+                        password: adminNewPassword.value
+                    })
+                });
+                const result = await apiRequest("auth/me");
+                if (!result.user || !result.user.isAdmin) {
+                    throw new Error("This invitation does not grant administrator access.");
+                }
+
+                pendingAdminInvitation = null;
+                adminUser = result.user;
+                adminInviteAcceptStatus.classList.add("success");
+                adminInviteAcceptStatus.textContent = "Administrator account set up successfully.";
+                updateAuthNavigation();
+            } catch (error) {
+                adminInviteAcceptStatus.textContent = error.message;
+            }
+        });
+
+        document.querySelectorAll("[data-school-level]").forEach((button) => {
+            button.addEventListener("click", () => {
+                levelInput.value = button.dataset.schoolLevel;
+                updateGradeOptions();
+                updateCoordinator(button.dataset.schoolLevel);
+                updateSubjects(button.dataset.schoolLevel);
+                document.querySelector("#subjects").scrollIntoView({ behavior: "smooth" });
+            });
+        });
+
+        function updateSubjects(level) {
+            const scienceSubject = document.querySelector("#science-subject");
+            const scienceDescription = document.querySelector("#science-description");
+            const technologySubject = document.querySelector("#technology-subject");
+            const technologyDescription = document.querySelector("#technology-description");
+            const engineeringSubject = document.querySelector("#engineering-subject");
+            const engineeringDescription = document.querySelector("#engineering-description");
+            const scienceOptions = document.querySelector("#science-options");
+            const physicsGrades = document.querySelector("#physics-grades");
+            const physicsButton = document.querySelector("#physics-button");
+            const physicsTopics = document.querySelector("#physics-topics");
+
+            if (level === "Senior Secondary") {
+                scienceSubject.textContent = "Science";
+                scienceDescription.textContent = "Explore physical laws, chemistry, and living systems.";
+                scienceOptions.hidden = false;
+                technologySubject.textContent = "Coding";
+                technologyDescription.textContent = "Learn programming by creating real technology projects.";
+                engineeringSubject.textContent = "Science Fair Projects";
+                engineeringDescription.textContent = "Design, build, test, and present practical scientific solutions.";
+                return;
+            }
+
+            scienceSubject.textContent = "Science";
+            scienceDescription.textContent = "Get hands-on with the amazing how and why of our world.";
+            scienceOptions.hidden = true;
+            physicsGrades.hidden = true;
+            physicsTopics.hidden = true;
+            physicsButton.setAttribute("aria-expanded", "false");
+            physicsButton.innerHTML = 'Physics <span aria-hidden="true">▾</span>';
+            technologySubject.textContent = "Technology";
+            technologyDescription.textContent = "Discover the tools and ideas shaping what comes next.";
+            engineeringSubject.textContent = "Engineering";
+            engineeringDescription.textContent = "Dream it, design it, and figure out how to make it work.";
+        }
+
+        const coordinatorLevel = document.querySelector("#coordinator-level");
+        const coordinatorName = document.querySelector("#coordinator-name");
+        const coordinatorPhone = document.querySelector("#coordinator-phone");
+
+        function updateCoordinator(level) {
+            const coordinators = {
+                "Junior Secondary": {
+                    name: "Juliet Mang'wa",
+                    phone: "0710915696"
+                },
+                "Senior Secondary": {
+                    name: "Nebbert Nyongesa",
+                    phone: "0714357567"
+                }
+            };
+            const coordinator = coordinators[level];
+
+            if (!coordinator) {
+                coordinatorLevel.textContent = "Select a school level";
+                coordinatorName.textContent = "Choose Junior or Senior Secondary";
+                coordinatorPhone.hidden = true;
+                return;
+            }
+
+            coordinatorLevel.textContent = `${level} Coordinator`;
+            coordinatorName.textContent = coordinator.name;
+            coordinatorPhone.textContent = coordinator.phone;
+            coordinatorPhone.href = `tel:${coordinator.phone}`;
+            coordinatorPhone.hidden = false;
+        }
+
+        function updateGradeOptions() {
+            const grades = levelInput.value === "Senior Secondary"
+                ? ["SS 1", "SS 2", "SS 3"]
+                : levelInput.value === "Junior Secondary"
+                    ? ["JSS 1", "JSS 2", "JSS 3"]
+                    : [];
+
+            gradeInput.innerHTML = '<option value="">Choose a grade</option>';
+            grades.forEach((grade) => {
+                const option = document.createElement("option");
+                option.value = grade;
+                option.textContent = grade;
+                gradeInput.appendChild(option);
+            });
+        }
+
+        levelInput.addEventListener("change", () => {
+            updateGradeOptions();
+            updateCoordinator(levelInput.value);
+            updateSubjects(levelInput.value);
+        });
+
+        const physicsButton = document.querySelector("#physics-button");
+        const physicsGrades = document.querySelector("#physics-grades");
+
+        physicsButton.addEventListener("click", () => {
+            const isOpen = physicsButton.getAttribute("aria-expanded") === "true";
+            physicsButton.setAttribute("aria-expanded", String(!isOpen));
+            physicsGrades.hidden = isOpen;
+        });
+
+        document.querySelectorAll("[data-physics-grade]").forEach((button) => {
+            button.addEventListener("click", () => {
+                physicsButton.innerHTML = `Physics - ${button.dataset.physicsGrade} <span aria-hidden="true">▾</span>`;
+                physicsButton.setAttribute("aria-expanded", "false");
+                physicsGrades.hidden = true;
+                document.querySelector("#physics-topics").hidden =
+                    button.dataset.physicsGrade !== "Grade 10";
+            });
+        });
+
+        authForm.addEventListener("reset", () => {
+            window.setTimeout(updateGradeOptions, 0);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !authModal.hidden) {
+                closeAuth();
+            } else if (event.key === "Escape" && !adminToolsModal.hidden) {
+                adminToolsModal.hidden = true;
+                document.body.style.overflow = "";
+            }
+        });
+
+        authForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            authError.classList.remove("success");
+
+            if (!authForm.checkValidity()) {
+                authError.textContent = "Please complete all fields correctly.";
+                authForm.reportValidity();
+                return;
+            }
+
+            const email = emailInput.value.trim().toLowerCase();
+            const password = passwordInput.value;
+
+            if (authMode === "admin") {
+                try {
+                    await apiRequest("auth/signin", {
+                        method: "POST",
+                        body: JSON.stringify({ email, password })
+                    });
+                    const result = await apiRequest("auth/me");
+                    if (!result.user || !result.user.isAdmin) {
+                        await apiRequest("auth/signout", { method: "POST" });
+                        throw new Error("This account does not have administrator access.");
+                    }
+
+                    adminUser = result.user;
+                    authError.classList.add("success");
+                    authError.textContent = "Signed in as administrator.";
+                    updateAuthNavigation();
+                } catch (error) {
+                    authError.textContent = error.message;
+                }
+                return;
+            }
+
+            if (authMode === "signup") {
+                try {
+                    const result = await apiRequest("auth/signup", {
+                        method: "POST",
+                        body: JSON.stringify({
+                            name: nameInput.value.trim(),
+                            school: schoolInput.value.trim(),
+                            level: levelInput.value,
+                            grade: gradeInput.value,
+                            email,
+                            password
+                        })
+                    });
+                    authError.classList.add("success");
+                    authError.textContent = result.message;
+                    setAuthMode("signin");
+                } catch (error) {
+                    authError.textContent = error.message;
+                }
+            } else {
+                try {
+                    await apiRequest("auth/signin", {
+                        method: "POST",
+                        body: JSON.stringify({ email, password })
+                    });
+                    const result = await apiRequest("auth/me");
+                    if (!result.user?.profile) {
+                        throw new Error("No participant profile is associated with this account.");
+                    }
+                    participantUser = result.user;
+                    authError.classList.add("success");
+                    authError.textContent = "Welcome back!";
+                    updateAuthNavigation();
+                    window.setTimeout(closeAuth, 900);
+                } catch (error) {
+                    authError.textContent = error.message;
+                }
+            }
+        });
+
+        updateAuthNavigation();
+        restoreSession();
+</script>
+</body>
+</html>
