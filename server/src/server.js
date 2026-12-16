@@ -19,7 +19,9 @@ if (missingEnvironment.length > 0) {
 }
 
 const app = express();
-const port = Number(process.env.PORT || 3001); app.set("trust proxy", "loopback");
+const port = Number(process.env.PORT || 3001);
+// The website relays API traffic over loopback and forwards Render's client IP header.
+app.set("trust proxy", "loopback");
 const cookieOptions = {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -179,32 +181,40 @@ app.post("/api/auth/signup", async (request, response) => {
         return;
     }
 
-    const { data, error } = await createUserClient().auth.signUp({
+    const { data, error } = await adminSupabase.auth.admin.createUser({
         email: profile.email,
         password: profile.password,
-        options: {
-            data: {
-                name: profile.name,
-                school: profile.school,
-                level: profile.level,
-                grade: profile.grade
-            }
+        email_confirm: true,
+        user_metadata: {
+            name: profile.name,
+            school: profile.school,
+            level: profile.level,
+            grade: profile.grade
         }
     });
 
-    if (error) {
-        response.status(400).json({ error: error.message });
+    if (error || !data.user) {
+        response.status(400).json({ error: error?.message || "Unable to create your account." });
         return;
     }
 
-    if (data.session) {
-        setSessionCookies(response, data.session);
+    const { data: sessionData, error: sessionError } = await createUserClient().auth.signInWithPassword({
+        email: profile.email,
+        password: profile.password
+    });
+
+    if (sessionError || !sessionData.session) {
+        console.error("Account created but automatic sign-in failed.", sessionError);
+        response.status(500).json({
+            error: "Your account was created, but automatic sign-in failed. Please sign in with your email and password."
+        });
+        return;
     }
 
-    response.status(data.session ? 201 : 202).json({
-        message: data.session
-            ? "Account created."
-            : "Account request received. Check your email to confirm the account.", requiresEmailConfirmation: !data.session
+    setSessionCookies(response, sessionData.session);
+    response.status(201).json({
+        message: "Account created.",
+        requiresEmailConfirmation: false
     });
 });
 
