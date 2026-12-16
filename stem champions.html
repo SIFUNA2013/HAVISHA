@@ -979,7 +979,7 @@
                     });
                     authError.classList.add("success");
                     authError.textContent = result.message;
-                    setAuthMode("signin");
+                    setAuthMode("signin"); authError.classList.add("success"); authError.textContent = result.requiresEmailConfirmation ? `${result.message} Confirm your email before signing in; your email address is ready below.` : `${result.message} Sign in with the email and password you just registered.`; if (result.requiresEmailConfirmation) passwordInput.value = "";
                 } catch (error) {
                     authError.textContent = error.message;
                 }
