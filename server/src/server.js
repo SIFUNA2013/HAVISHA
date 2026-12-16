@@ -19,7 +19,7 @@ if (missingEnvironment.length > 0) {
 }
 
 const app = express();
-const port = Number(process.env.PORT || 3001);
+const port = Number(process.env.PORT || 3001); app.set("trust proxy", "loopback");
 const cookieOptions = {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
