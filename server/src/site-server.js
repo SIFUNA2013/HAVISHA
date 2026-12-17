@@ -14,12 +14,14 @@ const staticFiles = new Map([
     ["/stem champions.html", "stem champions.html"],
     ["/Index.css", "Index.css"],
     ["/stem-lab.jpg", "stem-lab.jpg"],
-    ["/Image/pendulum.jpg", "Image/pendulum.jpg"]
+    ["/Image/pendulum.jpg", "Image/pendulum.jpg"],
+    ["/physics-importance.mp4", "physics-importance.mp4"]
 ]);
 const contentTypes = {
     ".html": "text/html; charset=utf-8",
     ".css": "text/css; charset=utf-8",
-    ".jpg": "image/jpeg"
+    ".jpg": "image/jpeg",
+    ".mp4": "video/mp4"
 };
 let apiProcess;
 let shuttingDown = false;
