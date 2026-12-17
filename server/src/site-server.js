@@ -16,19 +16,13 @@ const staticFiles = new Map([
     ["/stem-lab.jpg", "stem-lab.jpg"],
     ["/Image/pendulum.jpg", "Image/pendulum.jpg"],
     ["/physics-importance.mp4", "physics-importance.mp4"],
-    ["/revision-notes/01-introduction-to-physics.pptx", "revision-notes/01-introduction-to-physics.pptx"],
-    ["/revision-notes/02-pressure.pptx", "revision-notes/02-pressure.pptx"],
-    ["/revision-notes/03-mechanical-properties.pptx", "revision-notes/03-mechanical-properties.pptx"],
-    ["/revision-notes/04-temperature-and-thermal-expansion.pptx", "revision-notes/04-temperature-and-thermal-expansion.pptx"],
-    ["/revision-notes/05-moments-and-equilibrium.pptx", "revision-notes/05-moments-and-equilibrium.pptx"],
-    ["/revision-notes/06-energy-work-power-machines.pptx", "revision-notes/06-energy-work-power-machines.pptx"]
+    ["/revision-slides.html", "revision-slides.html"]
 ]);
 const contentTypes = {
     ".html": "text/html; charset=utf-8",
     ".css": "text/css; charset=utf-8",
     ".jpg": "image/jpeg",
-    ".mp4": "video/mp4",
-    ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    ".mp4": "video/mp4"
 };
 let apiProcess;
 let shuttingDown = false;
