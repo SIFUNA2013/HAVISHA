@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanics Revision Slides | STEM CRUSERS</title>
+    <style>
+        :root { color-scheme: light; --ink:#10243b; --teal:#267c6d; --mint:#77f0d2; --paper:#f7f8f6; }
+        * { box-sizing: border-box; }
+        body { margin:0; background:var(--paper); color:var(--ink); font-family:Arial,sans-serif; }
+        main { width:min(960px, calc(100% - 24px)); margin:24px auto; }
+        h1 { font-size:clamp(22px,4vw,36px); }
+        .toolbar, .deck-list { display:flex; flex-wrap:wrap; gap:8px; }
+        button, .deck-link { border:1px solid rgba(16,36,59,.18); border-radius:6px; background:white; color:var(--ink); font:inherit; padding:9px 12px; cursor:pointer; text-decoration:none; }
+        button:hover, .deck-link:hover { background:#e8faf5; }
+        .deck-list { margin:12px 0 20px; }
+        .slide { min-height:420px; display:grid; grid-template-rows:auto 1fr auto; border-radius:12px; overflow:hidden; background:white; box-shadow:0 12px 35px rgba(16,36,59,.14); }
+        .slide-header { padding:18px 24px; background:var(--ink); color:white; }
+        .slide-body { padding:42px clamp(20px,7vw,70px); display:grid; place-items:center; text-align:center; }
+        .slide-body h2 { margin:0 0 24px; font-size:clamp(22px,4vw,38px); }
+        .slide-body p { margin:0; max-width:760px; font-size:clamp(18px,3vw,28px); line-height:1.45; }
+        .answer { margin-top:24px !important; padding:18px; border:2px solid var(--mint); border-radius:8px; background:#effcf8; color:var(--ink); }
+        .slide-footer { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:14px 18px; border-top:1px solid #dce5e3; }
+        .controls { display:flex; gap:8px; }
+        [hidden] { display:none !important; }
+        @media (max-width:600px) { main { margin:12px auto; } .slide { min-height:360px; } .slide-footer { align-items:flex-start; flex-direction:column; } }
+    </style>
+</head>
+<body>
+<main>
+    <a href="/" class="deck-link">← Back to STEM CRUSERS</a>
+    <h1>Mechanics and Thermal Physics Revision Slides</h1>
+    <nav class="deck-list" aria-label="Choose revision deck">
+        <button data-deck="introduction">Introduction to Physics</button>
+        <button data-deck="pressure">Pressure</button>
+        <button data-deck="properties">Mechanical Properties</button>
+        <button data-deck="thermal">Temperature and Thermal Expansion</button>
+        <button data-deck="moments">Moments and Equilibrium</button>
+        <button data-deck="energy">Energy, Work, Power and Machines</button>
+    </nav>
+    <section id="deck" aria-live="polite"></section>
+</main>
+<script>
+const decks = {
+    introduction: { title:"Introduction to Physics", slides:[
+        ["What is Physics?","Physics is the study of matter, energy, and their interactions."],
+        ["Why are measurements important in Physics?","Measurements provide numerical evidence for describing quantities and testing predictions."],
+        ["What is a physical quantity?","A physical quantity is a measurable property, such as length, mass, time, temperature or current."],
+        ["What is the difference between base and derived quantities?","Base quantities are fundamental; derived quantities are obtained from combinations of base quantities."],
+        ["What are SI units?","SI units are internationally agreed standard units used for scientific measurements."],
+        ["Why should measurements be recorded accurately?","Accurate and consistent records support reliable calculations, comparisons and conclusions."]
+    ]},
+    pressure: { title:"Pressure", slides:[
+        ["What is pressure?","Pressure is force acting normally per unit area: P = F/A."],
+        ["How does pressure depend on area?","For the same force, pressure is larger when the area is smaller."],
+        ["What causes gas pressure?","Gas pressure results from particles colliding with container walls."],
+        ["How does liquid pressure vary with depth?","Liquid pressure increases with depth, density and gravitational field strength: P = hρg."],
+        ["What is atmospheric pressure?","It is the pressure exerted by the weight of the atmosphere on surfaces."],
+        ["How is pressure used in a hydraulic system?","A force applied to one piston creates pressure transmitted through a liquid to another piston."]
+    ]},
+    properties: { title:"Mechanical Properties of Materials", slides:[
+        ["What is Hooke's law?","Within the elastic limit, extension is directly proportional to applied force: F = kx."],
+        ["What is the elastic limit?","It is the maximum load for which a material returns to its original shape after unloading."],
+        ["What is stress?","Stress is force per unit cross-sectional area."],
+        ["What is strain?","Strain is extension divided by original length and has no unit."],
+        ["What is Young's modulus?","Young's modulus is stress divided by strain in the elastic region."],
+        ["How do brittle and ductile materials differ?","Brittle materials fracture with little plastic deformation; ductile materials deform considerably before fracture."]
+    ]},
+    thermal: { title:"Temperature and Thermal Expansion", slides:[
+        ["What is temperature?","Temperature measures the degree of hotness of a body and determines the direction of heat transfer."],
+        ["How does thermal expansion occur?","Heating usually increases particle separation, causing solids, liquids or gases to expand."],
+        ["What is linear expansivity?","It is the fractional increase in length per degree change in temperature."],
+        ["Why are expansion gaps provided in railway tracks?","They allow tracks to expand safely when hot and reduce buckling."],
+        ["How does a bimetallic strip work?","Two metals expand at different rates, so the strip bends when heated."],
+        ["Why should a tight glass lid sometimes be warmed?","The lid can expand before the jar body, making removal easier."]
+    ]},
+    moments: { title:"Moments and Equilibrium", slides:[
+        ["What is a moment?","A moment is force multiplied by the perpendicular distance from the pivot: moment = Fd."],
+        ["What is the principle of moments?","For equilibrium, total clockwise moments equal total anticlockwise moments about a pivot."],
+        ["What conditions are needed for equilibrium?","The resultant force must be zero and the resultant moment about any point must be zero."],
+        ["What is the centre of gravity?","It is the point through which the whole weight of a body appears to act."],
+        ["How does base width affect stability?","A wider base and lower centre of gravity generally improve stability."],
+        ["What is a couple?","A couple is two equal, opposite, parallel forces whose lines of action are separated."]
+    ]},
+    energy: { title:"Energy, Work, Power and Machines", slides:[
+        ["What is work done?","Work done is force multiplied by distance moved in the direction of the force: W = Fd."],
+        ["What is power?","Power is the rate of doing work: P = W/t."],
+        ["What is energy?","Energy is the capacity to do work; it can be transferred or transformed."],
+        ["State the principle of conservation of energy.","Energy cannot be created or destroyed; it is transferred or transformed with the total conserved."],
+        ["What is mechanical advantage?","Mechanical advantage is load divided by effort."],
+        ["Why is efficiency usually less than 100%?","Some input energy is transferred to unwanted forms, mainly heat due to friction."]
+    ]}
+};
+let deckKey = "introduction";
+let slideIndex = 0;
+function render() {
+    const deck = decks[deckKey];
+    const [question, answer] = deck.slides[slideIndex];
+    document.getElementById("deck").innerHTML = `
+        <article class="slide">
+            <div class="slide-header">${deck.title}</div>
+            <div class="slide-body">
+                <div><h2>${question}</h2><p class="answer">${answer}</p></div>
+            </div>
+            <div class="slide-footer">
+                <span>Slide ${slideIndex + 1} of ${deck.slides.length}</span>
+                <div class="controls">
+                    <button id="previous">Previous</button>
+                    <button id="next">${slideIndex === deck.slides.length - 1 ? "Start deck" : "Next"}</button>
+                </div>
+            </div>
+        </article>`;
+    document.getElementById("previous").disabled = slideIndex === 0;
+    document.getElementById("previous").addEventListener("click", () => { if (slideIndex > 0) { slideIndex--; render(); } });
+    document.getElementById("next").addEventListener("click", () => { slideIndex = slideIndex === deck.slides.length - 1 ? 0 : slideIndex + 1; render(); });
+}
+document.querySelectorAll("[data-deck]").forEach(button => button.addEventListener("click", () => {
+    deckKey = button.dataset.deck;
+    slideIndex = 0;
+    history.replaceState(null, "", "#"+deckKey);
+    render();
+}));
+if (location.hash && decks[location.hash.slice(1)]) deckKey = location.hash.slice(1);
+render();
+</script>
+</body>
+</html>
